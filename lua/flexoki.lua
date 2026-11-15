@@ -1111,14 +1111,15 @@ local function set_highlights()
 
   --- Terminal
   if config.options.enable.terminal then
+    -- Each trailing comment names the ANSI slot the line fills, not the palette color written into it.
     vim.g.terminal_color_0 = palette.overlay -- black
     vim.g.terminal_color_8 = palette.subtle -- bright black
     vim.g.terminal_color_1 = palette.red_two -- red
     vim.g.terminal_color_9 = palette.red_two -- bright red
     vim.g.terminal_color_2 = palette.blue_two -- green
     vim.g.terminal_color_10 = palette.blue_two -- bright green
-    vim.g.terminal_color_3 = palette.orange_two -- yellow_two
-    vim.g.terminal_color_11 = palette.orange_two -- bright yellow_two
+    vim.g.terminal_color_3 = palette.orange_two -- yellow
+    vim.g.terminal_color_11 = palette.orange_two -- bright yellow
     vim.g.terminal_color_4 = palette.cyan_two -- blue
     vim.g.terminal_color_12 = palette.cyan_two -- bright blue
     vim.g.terminal_color_5 = palette.purple_two -- magenta
