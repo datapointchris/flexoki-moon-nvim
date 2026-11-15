@@ -8,7 +8,7 @@ local config = {}
 ---@class Options
 config.options = {
   ---Set the desired variant: "auto" will follow the vim background,
-  ---defaulting to `dark_variant` for dark and `toddler` for light.
+  ---loading `dark_variant` for dark and `light_variant` for light.
   ---@type "auto" | Variant
   variant = 'auto',
 
