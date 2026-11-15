@@ -2,7 +2,7 @@
 
 > Flexoki is an inky color scheme for prose and code. Flexoki is designed for reading and writing on digital screens. It is inspired by analog printing inks and warm shades of paper
 
-This fork provides custom variants (black, purple, green, red, toddler) of the Flexoki colorscheme for Neovim.
+This fork provides dark variants of the Flexoki colorscheme for Neovim. `:colorscheme flexoki-moon-<Tab>` lists them.
 
 **Credits:**
 
@@ -47,7 +47,7 @@ Color values accept named colors from the palette, e.g. "cyan_two", Neovim's col
 
 ```lua
 require("flexoki").setup({
-    variant = "auto", -- auto, black, purple, green, red, or toddler
+    variant = "auto", -- "auto", or the name of any variant
     dark_variant = "black",
     light_variant = "toddler",
     dim_inactive_windows = false,
@@ -122,10 +122,5 @@ require("flexoki").setup({
     end,
 })
 
--- Available colorscheme options:
-vim.cmd("colorscheme flexoki-moon-black")   -- Default dark variant
--- vim.cmd("colorscheme flexoki-moon-purple") -- Purple variant  
--- vim.cmd("colorscheme flexoki-moon-green")  -- Green variant
--- vim.cmd("colorscheme flexoki-moon-red")    -- Red variant
--- vim.cmd("colorscheme flexoki-moon-toddler") -- Toddler variant (default light)
+vim.cmd("colorscheme flexoki-moon-black")
 ```
