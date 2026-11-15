@@ -88,6 +88,10 @@ flexoki.colorscheme('no-such-variant')
 check('a variant with no colors/ file loads black', vim.g.colors_name == 'flexoki-moon-black')
 check('and paints black', normal_fg() == hex(palettes.black.text))
 
+flexoki.setup({ palette = { black = { text = '#123456' } } })
+vim.cmd('colorscheme flexoki-moon-black')
+check('setup({ palette }) overrides a key in the variant it names', normal_fg() == hex('#123456'))
+
 if #failures > 0 then
   print('FAILED: ' .. table.concat(failures, ', '))
   vim.cmd('cquit')
