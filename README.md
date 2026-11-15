@@ -45,55 +45,18 @@ Only `require("flexoki").colorscheme()`, called with no argument while `variant`
 
 Color values accept named colors from the palette, e.g. "cyan_two", Neovim's color names, e.g. "salmon", or valid hex, e.g. "#fa8072".
 
+Every option and its default is declared in [`lua/flexoki/config.lua`](lua/flexoki/config.lua). `setup()` merges what you pass over those defaults, nested tables included, so pass only what you change:
+
 ```lua
 require("flexoki").setup({
-    variant = "auto", -- "auto", or the name of any variant
-    dark_variant = "black",
-    light_variant = "toddler",
-    dim_inactive_windows = false,
-    extend_background_behind_borders = true,
-
-    enable = {
-        legacy_highlights = true,
-        terminal = true,
-    },
+    dim_inactive_windows = true,
 
     styles = {
-        bold = true,
-        italic = false,
-        transparency = false,
+        italic = true,
     },
 
     groups = {
-        border = "muted",
-        link = "purple_two",
-        panel = "surface",
-
-        error = "red_two",
-        hint = "purple_two",
-        info = "cyan_two",
-        ok = "green_two",
-        warn = "orange_two",
-        note = "blue_two",
-        todo = "magenta_two",
-
-        git_add = "green_one",
-        git_change = "yellow_one",
-        git_delete = "red_one",
-        git_dirty = "yellow_one",
-        git_ignore = "muted",
-        git_merge = "purple_one",
-        git_rename = "blue_one",
-        git_stage = "purple_one",
-        git_text = "blue_one",
-        git_untracked = "subtle",
-
-        h1 = "purple_two",
-        h2 = "cyan_two",
-        h3 = "magenta_two",
-        h4 = "orange_two",
-        h5 = "blue_two",
-        h6 = "green_two",
+        border = "subtle",
     },
 
     palette = {
