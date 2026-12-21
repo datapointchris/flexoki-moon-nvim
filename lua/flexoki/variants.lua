@@ -1,37 +1,44 @@
+--- Black's keys are the palette's keys: every variant carries the same set, so the
+--- PaletteColor type is read from this one table.
+---@enum (key) PaletteColor
+local black = {
+  _nc = '#1f1d30',
+  base = '#100f0f',
+  surface = '#1f1d2e',
+  overlay = '#1c1b1a',
+  muted = '#575653',
+  subtle = '#878580',
+  text = '#cecdc3',
+  yellow_one = '#ad8301',
+  red_one = '#af3029',
+  orange_one = '#bc5215',
+  magenta_one = '#a02f6f',
+  blue_one = '#205ea6',
+  cyan_one = '#24837b',
+  purple_one = '#5e409d',
+  green_one = '#66800b',
+  yellow_two = '#d0a215',
+  red_two = '#d14d41',
+  orange_two = '#da702c',
+  magenta_two = '#ce5d97',
+  blue_two = '#4385be',
+  cyan_two = '#3aa99f',
+  purple_two = '#8b7ec8',
+  green_two = '#879a39',
+  highlight_low = '#282726',
+  highlight_med = '#343331',
+  highlight_high = '#403e3c',
+  none = 'none',
+  green_zero = '#EDEECF',
+}
+
+---@alias Palette table<PaletteColor, string>
+
 --- Every variant's palette, keyed by the variant's name. This table owns the set of variants:
 --- `colorscheme()` and `flexoki.palette` both resolve a name against it.
 ---@enum (key) Variant
 local variants = {
-  black = {
-    _nc = '#1f1d30',
-    base = '#100f0f',
-    surface = '#1f1d2e',
-    overlay = '#1c1b1a',
-    muted = '#575653',
-    subtle = '#878580',
-    text = '#cecdc3',
-    yellow_one = '#ad8301',
-    red_one = '#af3029',
-    orange_one = '#bc5215',
-    magenta_one = '#a02f6f',
-    blue_one = '#205ea6',
-    cyan_one = '#24837b',
-    purple_one = '#5e409d',
-    green_one = '#66800b',
-    yellow_two = '#d0a215',
-    red_two = '#d14d41',
-    orange_two = '#da702c',
-    magenta_two = '#ce5d97',
-    blue_two = '#4385be',
-    cyan_two = '#3aa99f',
-    purple_two = '#8b7ec8',
-    green_two = '#879a39',
-    highlight_low = '#282726',
-    highlight_med = '#343331',
-    highlight_high = '#403e3c',
-    none = 'none',
-    green_zero = '#EDEECF',
-  },
+  black = black,
   purple = {
     _nc = '#14121f',
     base = '#12101d',
