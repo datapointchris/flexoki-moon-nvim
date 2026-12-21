@@ -1153,9 +1153,9 @@ function M.colorscheme(variant)
     end
   end
 
-  -- colors_name must name a colors/ file for :colorscheme to reload it, and
-  -- palette.lua paints black for a variant it does not hold.
-  if #vim.api.nvim_get_runtime_file(('colors/flexoki-moon-%s.lua'):format(variant), false) == 0 then
+  -- palette.lua paints black for a name flexoki.variants does not hold, so colors_name
+  -- names black too.
+  if require('flexoki.variants')[variant] == nil then
     variant = 'black'
   end
 

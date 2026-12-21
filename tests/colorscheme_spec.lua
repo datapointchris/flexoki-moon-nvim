@@ -13,13 +13,8 @@ local function check(name, ok)
   print((ok and 'ok   ' or 'FAIL ') .. name)
 end
 
-local variants = {}
-for _, path in ipairs(vim.fn.globpath(repo_root, 'colors/flexoki-moon-*.lua', false, true)) do
-  local variant = vim.fn.fnamemodify(path, ':t:r'):gsub('^flexoki%-moon%-', '')
-  table.insert(variants, variant)
-end
+local variants = vim.tbl_keys(require('flexoki.variants'))
 table.sort(variants)
-check('colors/ holds a variant', #variants > 0)
 
 local function palette_for(variant)
   config.extend_options({ variant = variant })
@@ -30,13 +25,6 @@ end
 local palettes = {}
 for _, variant in ipairs(variants) do
   palettes[variant] = palette_for(variant)
-end
-
--- palette.lua falls back to black, so a colors/ file with no table paints black.
-for _, variant in ipairs(variants) do
-  if variant ~= 'black' then
-    check(variant .. ' has a palette of its own', not vim.deep_equal(palettes[variant], palettes.black))
-  end
 end
 
 -- A key one variant lacks raises no error. The group reading it is set without that color.
@@ -85,7 +73,7 @@ if vim.tbl_contains(variants, 'green') and vim.tbl_contains(variants, 'red') the
 end
 
 flexoki.colorscheme('no-such-variant')
-check('a variant with no colors/ file loads black', vim.g.colors_name == 'flexoki-moon-black')
+check('a variant flexoki.variants does not hold loads black', vim.g.colors_name == 'flexoki-moon-black')
 check('and paints black', normal_fg() == hex(palettes.black.text))
 
 flexoki.setup({ palette = { black = { text = '#123456' } } })

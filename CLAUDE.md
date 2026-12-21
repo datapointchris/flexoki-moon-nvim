@@ -9,7 +9,8 @@ which takes its structure from rose-pine/neovim. Each variant loads as
 Each file in `colors/` is one line, `require('flexoki').colorscheme('<variant>')`.
 
 - **`palette.lua` resolves the variant once, when it is required.** It reads
-  `config.options.variant` at that moment and returns that variant's table. `colorscheme()` drops
+  `config.options.variant` at that moment and returns that variant's table from
+  `lua/flexoki/variants.lua`, with the variant's `palette` overrides applied. `colorscheme()` drops
   the cached module before it paints, so the name it sets and the palette it paints agree.
 - **`setup()` records options and applies nothing.** A `colors/` file calling it in place of
   `colorscheme()` loads no highlights.
@@ -21,8 +22,8 @@ Each file in `colors/` is one line, `require('flexoki').colorscheme('<variant>')
   `"auto"`.
 
 `vim.g.colors_name` is `flexoki-moon-<variant>`, the name of the `colors/` file that applies it.
-`:colorscheme` cannot reload a name with no file behind it. So `colorscheme()` loads black for a
-variant with no file there, which is also what `palette.lua` returns for a name it does not hold.
+`:colorscheme` cannot reload a name with no file behind it. `colorscheme()` and `palette.lua` both
+resolve a name `variants.lua` does not hold to black, so the name set and the palette painted agree.
 
 ## Every variant is dark
 
@@ -32,11 +33,12 @@ scheme. The fork carries none of Flexoki's light palette.
 
 ## A variant is a palette table and a colors file
 
-Adding one takes three edits:
+Adding one takes two edits:
 
-- a table in `variants` in `lua/flexoki/palette.lua`, carrying every key its siblings carry;
-- `colors/flexoki-moon-<name>.lua`, the same line as its siblings;
-- the name in the `Variant` alias in `lua/flexoki/config.lua`.
+- a table in `lua/flexoki/variants.lua`, carrying every key its siblings carry;
+- `colors/flexoki-moon-<name>.lua`, the same line as its siblings.
+
+The `Variant` type is the keys of that table, so it needs no edit of its own.
 
 A key missing from one variant raises no error. A group reading it is set without that color.
 
@@ -76,13 +78,14 @@ on the defaults. A new group with a `bg` keeps it in transparent mode unless it 
 
 ## The commit hook loads every variant, and CI loads none
 
-`tests/colorscheme_spec.lua` loads each `colors/` file in a headless Neovim with no user config.
-The commit hook runs it whenever a Lua file changes. It holds the rules above:
+`tests/colorscheme_spec.lua` loads each variant in `variants.lua` through its `colors/` file, in a
+headless Neovim with no user config. A variant with no file there fails it. The commit hook runs it
+whenever a Lua file changes. It holds the rules above:
 
-- each variant has a palette of its own, carrying every key its siblings carry;
+- each variant carries every palette key its siblings carry;
 - `:colorscheme` sets `colors_name` and paints that variant's `text` as `Normal`;
 - `setup()` paints nothing, and an explicit variant outranks `setup({ variant })`;
-- a variant with no `colors/` file loads black.
+- a variant `variants.lua` does not hold loads black.
 
 ```sh
 nvim --headless -u NONE -l tests/colorscheme_spec.lua
