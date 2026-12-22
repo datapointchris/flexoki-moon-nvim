@@ -32,7 +32,10 @@ local black = {
   green_zero = '#EDEECF',
 }
 
----@alias Palette table<PaletteColor, string>
+--- A class with one indexed field, because lua-language-server finds no field through
+--- table<PaletteColor, string>, so palette.base would read as undefined.
+---@class Palette
+---@field [PaletteColor] string
 
 --- Every variant's palette, keyed by the variant's name. This table owns the set of variants:
 --- `colorscheme()` and `flexoki.palette` both resolve a name against it.
