@@ -65,7 +65,9 @@ groups default to `_one`.
   shows only the `require`. Lualine themes sit in `lua/lualine/themes/`, the path lualine resolves
   a theme name against.
 
-Those modules read `flexoki.palette` when first loaded, so each holds the variant active then.
+Except for `toggleterm.lua`, those modules and the lualine themes read `flexoki.palette` when first
+loaded, so each holds the variant active then. `toggleterm.lua` returns only links to highlight
+groups, so it holds no variant.
 
 **`blend` is a color mix computed here.** A group carrying `blend = N` and a `bg` has its `bg`
 replaced by that color mixed N percent over `palette.base`, or over `blend_on` where the group sets
