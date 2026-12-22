@@ -59,9 +59,11 @@ groups default to `_one`.
 
 - A plugin that reads highlight groups gets entries in `default_highlights`, under a comment
   naming its `owner/repo`.
-- A plugin configured through its own `setup()` gets a module in `lua/flexoki/plugins/` returning
-  what that setup takes. Each module's header shows the call. Lualine themes sit in
-  `lua/lualine/themes/`, the path lualine resolves a theme name against.
+- A plugin that takes its colors from Lua gets a module in `lua/flexoki/plugins/`. `bufferline.lua`,
+  `markid.lua`, `obsidian.lua` and `toggleterm.lua` return what their plugin's `setup()` takes, and
+  their headers show the call. `galaxyline.lua` returns a table of named colors, and its header
+  shows only the `require`. Lualine themes sit in `lua/lualine/themes/`, the path lualine resolves
+  a theme name against.
 
 Those modules read `flexoki.palette` when first loaded, so each holds the variant active then.
 
