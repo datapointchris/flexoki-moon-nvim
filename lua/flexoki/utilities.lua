@@ -25,7 +25,7 @@ function utilities.parse_color(color)
 
   color = color:lower()
 
-  if not color:find('#') and color ~= 'NONE' then
+  if not color:find('#') and color ~= 'none' then
     color = require('flexoki.palette')[color] or vim.api.nvim_get_color_by_name(color)
   end
 

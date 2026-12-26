@@ -37,24 +37,22 @@ scheme. The fork carries none of Flexoki's light palette.
 
 Adding one takes two edits:
 
-- a table in `lua/flexoki/variants.lua`, carrying every key its siblings carry;
+- an entry in `lua/flexoki/variants.lua`, carrying every key its siblings carry;
 - `colors/flexoki-moon-<name>.lua`, the same line as its siblings.
 
 The `Variant` type is the keys of that table, so it needs no edit of its own.
 
+`flexoki_accents` in that file holds Flexoki's accents once. `_one` is Flexoki's 600 shade and
+`_two` its 400. Every variant but toddler is `with_flexoki_accents()` over its own backgrounds and
+text, and it refuses a table that sets an accent. So a variant that changes any accent is written
+out whole, as toddler is. Syntax groups read the `_two` accents, and the colored git groups default
+to `_one`.
+
 A missing `base` raises an error when the variant loads, because every blend mixes over it. Any
 other missing key raises none, and a group reading it is set without that color.
 
-Two keys look unused and are not:
-
-- **`none` is how the string `"NONE"` resolves.** `utilities.parse_color` lowercases a value before
-  comparing it with `"NONE"`, so the comparison never matches and the lookup lands on
-  `palette.none`.
-- **`_nc` is the inactive-window background** that `dim_inactive_windows` switches to.
-
-Variants other than toddler hold Flexoki's accents unchanged and differ in the rest. `_one` is
-Flexoki's 600 shade and `_two` its 400. Syntax groups read the `_two` accents, and the colored git
-groups default to `_one`.
+`_nc` looks unused and is not. It is the inactive-window background that `dim_inactive_windows`
+switches to.
 
 ## Highlights live in one table, grouped by plugin
 
