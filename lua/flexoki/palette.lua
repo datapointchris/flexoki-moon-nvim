@@ -4,6 +4,12 @@ local options = require('flexoki.config').options
 local variants = require('flexoki.variants')
 
 local name = variants[options.variant] and options.variant or 'black'
-local overrides = options.palette and options.palette[name] or {}
+local palette = variants[name]
 
-return vim.tbl_extend('force', variants[name], overrides)
+local overrides = {}
+for key, value in pairs(options.palette and options.palette[name] or {}) do
+  -- When an override names one of the variant's keys, it takes that key's color, as any color value does.
+  overrides[key] = palette[value] or value
+end
+
+return vim.tbl_extend('force', palette, overrides)

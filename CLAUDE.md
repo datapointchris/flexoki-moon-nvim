@@ -10,7 +10,8 @@ Each file in `colors/` is one line, `require('flexoki').colorscheme('<variant>')
 
 - **`palette.lua` resolves the variant once, when it is required.** It reads
   `config.options.variant` at that moment and returns that variant's table from
-  `lua/flexoki/variants.lua`, with the variant's `palette` overrides applied. `colorscheme()` drops
+  `lua/flexoki/variants.lua`, with the variant's `palette` overrides applied. When an override
+  names one of the variant's keys, it takes that key's color. `colorscheme()` drops
   the cached module before it paints, so the name it sets and the palette it paints agree.
 - **`setup()` records options and applies nothing.** A `colors/` file calling it in place of
   `colorscheme()` loads no highlights.
