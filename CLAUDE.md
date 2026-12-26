@@ -72,6 +72,10 @@ Except for `toggleterm.lua`, those modules and the lualine themes read `flexoki.
 loaded, so each holds the variant active then. `toggleterm.lua` returns only links to highlight
 groups, so it holds no variant.
 
+**A color asked for by name reads `lua/flexoki/named_colors.lua`.** The terminal's ANSI slots, the
+per-color groups of which-key, mini.icons and rainbow-delimiters, and the galaxyline table each
+index the palette through it. A new name, or a name painting another key, is one edit there.
+
 **`blend` is a color mix computed here.** A group carrying `blend = N` and a `bg` has its `bg`
 replaced by that color mixed N percent over `palette.base`, or over `blend_on` where the group sets
 one. Tinted backgrounds are written that way: the full-strength accent as `bg`, the strength as

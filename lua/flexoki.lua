@@ -6,6 +6,11 @@ local function set_highlights()
   local palette = require('flexoki.palette')
   local styles = config.options.styles
 
+  local named = {}
+  for name, key in pairs(require('flexoki.named_colors')) do
+    named[name] = palette[key]
+  end
+
   local groups = {}
   for group, color in pairs(config.options.groups) do
     groups[group] = utilities.parse_color(color)
@@ -531,15 +536,15 @@ local function set_highlights()
     WhichKeyFloat = { bg = groups.panel },
     WhichKeyGroup = { fg = palette.cyan_two },
     WhichKeyIcon = { fg = palette.blue_two },
-    WhichKeyIconAzure = { fg = palette.blue_two },
-    WhichKeyIconBlue = { fg = palette.blue_two },
-    WhichKeyIconCyan = { fg = palette.cyan_two },
-    WhichKeyIconGreen = { fg = palette.green_two },
-    WhichKeyIconGrey = { fg = palette.subtle },
-    WhichKeyIconOrange = { fg = palette.magenta_two },
-    WhichKeyIconPurple = { fg = palette.purple_two },
-    WhichKeyIconRed = { fg = palette.red_two },
-    WhichKeyIconYellow = { fg = palette.orange_two },
+    WhichKeyIconAzure = { fg = named.azure },
+    WhichKeyIconBlue = { fg = named.blue },
+    WhichKeyIconCyan = { fg = named.cyan },
+    WhichKeyIconGreen = { fg = named.green },
+    WhichKeyIconGrey = { fg = named.grey },
+    WhichKeyIconOrange = { fg = named.orange },
+    WhichKeyIconPurple = { fg = named.purple },
+    WhichKeyIconRed = { fg = named.red },
+    WhichKeyIconYellow = { fg = named.yellow },
     WhichKeyNormal = { link = 'NormalFloat' },
     WhichKeySeparator = { fg = palette.subtle },
     WhichKeyTitle = { link = 'FloatTitle' },
@@ -811,15 +816,15 @@ local function set_highlights()
     MiniHipatternsNote = { fg = palette.base, bg = groups.info, bold = styles.bold },
     MiniHipatternsTodo = { fg = palette.base, bg = groups.hint, bold = styles.bold },
 
-    MiniIconsAzure = { fg = palette.cyan_two },
-    MiniIconsBlue = { fg = palette.blue_two },
-    MiniIconsCyan = { fg = palette.cyan_two },
-    MiniIconsGreen = { fg = palette.green_two },
-    MiniIconsGrey = { fg = palette.subtle },
-    MiniIconsOrange = { fg = palette.magenta_two },
-    MiniIconsPurple = { fg = palette.purple_two },
-    MiniIconsRed = { fg = palette.red_two },
-    MiniIconsYellow = { fg = palette.orange_two },
+    MiniIconsAzure = { fg = named.azure },
+    MiniIconsBlue = { fg = named.blue },
+    MiniIconsCyan = { fg = named.cyan },
+    MiniIconsGreen = { fg = named.green },
+    MiniIconsGrey = { fg = named.grey },
+    MiniIconsOrange = { fg = named.orange },
+    MiniIconsPurple = { fg = named.purple },
+    MiniIconsRed = { fg = named.red },
+    MiniIconsYellow = { fg = named.yellow },
 
     MiniIndentscopeSymbol = { fg = palette.muted },
     MiniIndentscopeSymbolOff = { fg = palette.orange_two },
@@ -913,13 +918,13 @@ local function set_highlights()
     IlluminatedWordWrite = { bg = palette.overlay },
 
     -- HiPhish/rainbow-delimiters.nvim
-    RainbowDelimiterBlue = { fg = palette.blue_two },
-    RainbowDelimiterCyan = { fg = palette.cyan_two },
-    RainbowDelimiterGreen = { fg = palette.green_two },
-    RainbowDelimiterOrange = { fg = palette.magenta_two },
-    RainbowDelimiterRed = { fg = palette.red_two },
-    RainbowDelimiterViolet = { fg = palette.purple_two },
-    RainbowDelimiterYellow = { fg = palette.orange_two },
+    RainbowDelimiterBlue = { fg = named.blue },
+    RainbowDelimiterCyan = { fg = named.cyan },
+    RainbowDelimiterGreen = { fg = named.green },
+    RainbowDelimiterOrange = { fg = named.orange },
+    RainbowDelimiterRed = { fg = named.red },
+    RainbowDelimiterViolet = { fg = named.violet },
+    RainbowDelimiterYellow = { fg = named.yellow },
 
     -- MeanderingProgrammer/render-markdown.nvim
     RenderMarkdownBullet = { fg = palette.magenta_two },
@@ -1106,23 +1111,13 @@ local function set_highlights()
 
   --- Terminal
   if config.options.enable.terminal then
-    -- Each trailing comment names the ANSI slot the line fills, not the palette color written into it.
-    vim.g.terminal_color_0 = palette.overlay -- black
-    vim.g.terminal_color_8 = palette.subtle -- bright black
-    vim.g.terminal_color_1 = palette.red_two -- red
-    vim.g.terminal_color_9 = palette.red_two -- bright red
-    vim.g.terminal_color_2 = palette.blue_two -- green
-    vim.g.terminal_color_10 = palette.blue_two -- bright green
-    vim.g.terminal_color_3 = palette.orange_two -- yellow
-    vim.g.terminal_color_11 = palette.orange_two -- bright yellow
-    vim.g.terminal_color_4 = palette.cyan_two -- blue
-    vim.g.terminal_color_12 = palette.cyan_two -- bright blue
-    vim.g.terminal_color_5 = palette.purple_two -- magenta
-    vim.g.terminal_color_13 = palette.purple_two -- bright magenta
-    vim.g.terminal_color_6 = palette.magenta_two -- cyan
-    vim.g.terminal_color_14 = palette.magenta_two -- bright cyan
-    vim.g.terminal_color_7 = palette.text -- white
-    vim.g.terminal_color_15 = palette.text -- bright white
+    -- Slots 0-7 in ANSI order; slot n + 8 is its bright twin, which paints the same color
+    -- unless named_colors names a bright_ one.
+    local ansi_order = { 'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white' }
+    for slot, name in ipairs(ansi_order) do
+      vim.g['terminal_color_' .. (slot - 1)] = named[name]
+      vim.g['terminal_color_' .. (slot + 7)] = named['bright_' .. name] or named[name]
+    end
 
     -- Support StatusLineTerm & StatusLineTermNC from vim
     vim.cmd([[

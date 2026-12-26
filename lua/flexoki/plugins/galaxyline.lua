@@ -5,16 +5,17 @@
 --- local highlights = require("flexoki.plugins.galaxyline")
 
 local p = require('flexoki.palette')
+local named = require('flexoki.named_colors')
 
 return {
   bg = p.surface,
   fg = p.text,
   fg_alt = p.subtle,
-  yellow = p.yellow_two,
-  cyan = p.magenta_two,
-  green = p.blue_two,
-  orange = p.muted,
-  magenta = p.purple_two,
-  blue = p.cyan_two,
-  red = p.red_two,
+  yellow = p[named.yellow],
+  cyan = p[named.cyan],
+  green = p[named.green],
+  orange = p[named.orange],
+  magenta = p[named.magenta],
+  blue = p[named.blue],
+  red = p[named.red],
 }
