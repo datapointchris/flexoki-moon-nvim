@@ -78,7 +78,8 @@ scheme's own key, and `nvim_set_hl` raises on it. Neovim reads `blend` as the gr
 in floats and the popup menu, so a group with `blend` and no `bg` keeps it and gets exactly that.
 
 **`styles.transparency` clears backgrounds group by group.** It overlays `transparency_highlights`
-on the defaults. A new group with a `bg` keeps it in transparent mode unless it is listed there.
+on the defaults. A new group with a `bg` keeps it in transparent mode unless it is listed there or
+built with `make_border()`, which clears its own.
 
 ## The commit hook loads every variant, and CI loads none
 
