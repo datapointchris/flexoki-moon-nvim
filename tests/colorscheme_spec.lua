@@ -27,7 +27,8 @@ for _, variant in ipairs(variants) do
   palettes[variant] = palette_for(variant)
 end
 
--- A key one variant lacks raises no error. The group reading it is set without that color.
+-- A variant lacking base fails to load, since every blend mixes over it. Any other missing key
+-- raises nothing, and the group reading it is set without that color.
 local keys = {}
 for _, palette in pairs(palettes) do
   for key in pairs(palette) do

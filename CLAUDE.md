@@ -41,7 +41,8 @@ Adding one takes two edits:
 
 The `Variant` type is the keys of that table, so it needs no edit of its own.
 
-A key missing from one variant raises no error. A group reading it is set without that color.
+A missing `base` raises an error when the variant loads, because every blend mixes over it. Any
+other missing key raises none, and a group reading it is set without that color.
 
 Two keys look unused and are not:
 
