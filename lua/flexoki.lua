@@ -22,7 +22,6 @@ local function set_highlights()
   local highlights = {}
   local legacy_highlights = {
     ['@attribute.diff'] = { fg = palette.orange_two },
-    ['@boolean'] = { link = 'Boolean' },
     ['@class'] = { fg = palette.cyan_two },
     ['@conditional'] = { link = 'Conditional' },
     ['@field'] = { fg = palette.cyan_two },
@@ -31,13 +30,9 @@ local function set_highlights()
     ['@macro'] = { link = 'Macro' },
     ['@method'] = { fg = palette.magenta_two },
     ['@namespace'] = { link = 'Include' },
-    ['@number'] = { link = 'Number' },
     ['@parameter'] = { fg = palette.purple_two, italic = styles.italic },
     ['@preproc'] = { link = 'PreProc' },
     ['@punctuation'] = { fg = palette.subtle },
-    ['@punctuation.bracket'] = { link = '@punctuation' },
-    ['@punctuation.delimiter'] = { link = '@punctuation' },
-    ['@punctuation.special'] = { link = '@punctuation' },
     ['@regexp'] = { link = 'String' },
     ['@repeat'] = { link = 'Repeat' },
     ['@storageclass'] = { link = 'StorageClass' },
