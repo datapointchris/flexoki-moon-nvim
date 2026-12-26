@@ -14,9 +14,10 @@ Each file in `colors/` is one line, `require('flexoki').colorscheme('<variant>')
   the cached module before it paints, so the name it sets and the palette it paints agree.
 - **`setup()` records options and applies nothing.** A `colors/` file calling it in place of
   `colorscheme()` loads no highlights.
-- **An explicit variant outranks `setup({ variant = ... })`.** The `variant`, `dark_variant` and
-  `light_variant` options act only through a call to `colorscheme()` with no argument, and no
-  `colors/` file makes one. So `:colorscheme flexoki-moon-black` ignores `vim.o.background`.
+- **An explicit variant outranks `setup({ variant = ... })`.** `dark_variant` and `light_variant`
+  act only through a call to `colorscheme()` with no argument, and no `colors/` file makes one.
+  `variant` acts there too. It also picks the palette for a module that requires `flexoki.palette`
+  before any `:colorscheme`. So `:colorscheme flexoki-moon-black` ignores `vim.o.background`.
 - **`colorscheme(<variant>)` writes the variant into `config.options`.** After any
   `:colorscheme flexoki-moon-*`, a no-argument call reuses that variant instead of resolving
   `"auto"`.
